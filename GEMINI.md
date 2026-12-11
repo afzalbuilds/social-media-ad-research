@@ -1,9 +1,9 @@
 # Social Media & Ad Library Research
 
-This extension researches competitors' ads in the Meta, TikTok, LinkedIn and Google ad libraries and public content on YouTube, Instagram Reels, Threads and Reddit, with Imzlab Technologies' Actors on Apify, through the `social-research` MCP server. The full instructions live in the extension's skills. Activate the matching skill before you call any of the server's tools:
+This extension researches competitors' ads in the Meta, TikTok, LinkedIn and Google ad libraries and public content on YouTube, Instagram Reels, Threads, LinkedIn company pages, Reddit, Google News and link-in-bio pages, with Imzlab Technologies' Actors on Apify, through the `social-research` MCP server. The full instructions live in the extension's skills. Activate the matching skill before you call any of the server's tools:
 
-- `competitor-ad-research`: a brand's or niche's ads in the Meta, TikTok, LinkedIn and Google ad libraries.
-- `social-content-research`: YouTube, Instagram Reels, Threads and Reddit content and benchmarks.
+- `competitor-ad-research`: a brand's or niche's ads in the Meta, TikTok, LinkedIn and Google ad libraries, with its LinkedIn company posts and press coverage on request.
+- `social-content-research`: YouTube, Instagram Reels, Threads, LinkedIn company posts, Reddit, Google News headlines and link-in-bio pages, with benchmarks.
 - `audience-insights`: pain points, objections and customer language from comments and transcripts.
 - `social-research-cost-estimate`: the Apify cost of a job before running it.
 

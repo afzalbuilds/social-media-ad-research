@@ -9,7 +9,7 @@
     {
       "name": "social-media-ad-research",
       "source": "./",
-      "description": "Social Media & Ad Library Research: Meta, TikTok, LinkedIn and Google ad libraries, YouTube, Instagram Reels, Threads and Reddit inside Claude. Competitor ads, content benchmarks, audience pain points, CSV export. Pay per result on Apify.",
+      "description": "Social Media & Ad Library Research: Meta, TikTok, LinkedIn and Google ad libraries, YouTube, Instagram Reels, Threads, LinkedIn posts, Reddit and Google News inside Claude. Competitor ads, content benchmarks, audience pain points, CSV export. Pay per result on Apify.",
       "category": "productivity",
       "tags": [
         "ad library",
@@ -19,7 +19,9 @@
         "reddit",
         "threads",
         "marketing",
-        "audience research"
+        "audience research",
+        "linkedin",
+        "news monitoring"
       ]
     }
   ]

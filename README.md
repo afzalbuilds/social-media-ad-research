@@ -1,6 +1,6 @@
 # Social Media & Ad Library Research for Claude and other AI agents
 
-Research what competitors advertise and what audiences say, without leaving Claude. Ask about a brand, a website or a niche and the plugin searches the **public ad libraries of Meta (Facebook and Instagram), TikTok, LinkedIn and Google (Search, YouTube, Shopping, Display)**, finds the **top YouTube videos and channels, Instagram's trending Reels, Threads posts and Reddit discussions**, reads **YouTube transcripts and Reddit comments**, and turns it into tables, patterns and quoted evidence.
+Research what competitors advertise and what audiences say, without leaving Claude. Ask about a brand, a website or a niche and the plugin searches the **public ad libraries of Meta (Facebook and Instagram), TikTok, LinkedIn and Google (Search, YouTube, Shopping, Display)**, finds the **top YouTube videos and channels, Instagram's trending Reels, Threads posts, LinkedIn company page posts and Reddit discussions**, reads **YouTube transcripts and Reddit comments**, pulls **press coverage from Google News** and **creators' link-in-bio pages (Linktree, Beacons and nine similar sites)**, and turns it into tables, patterns and quoted evidence.
 
 It works in Claude chat, in Cowork and in Claude Code, and the same repository also installs as a native plugin in OpenAI Codex, Gemini CLI, GitHub Copilot, Grok, Cursor, Hermes Agent and OpenCode, with the skills usable in many more agents (see [Other AI agents](#other-ai-agents-codex-gemini-cli-copilot-and-more)). There are no developer accounts to set up and nothing to configure. Lookups run as pay-per-result Apify Actors on your own Apify account, and you only pay for results that come back.
 
@@ -14,6 +14,9 @@ It works in Claude chat, in Cowork and in Claude Code, and the same repository a
 - "What is trending on Instagram Reels this week with more than 100k likes?"
 - "What do people on Reddit complain about with budget espresso machines? Give me quotes."
 - "Summarize the comments on this Reddit thread and the transcript of this YouTube video."
+- "What has HubSpot posted on its LinkedIn company page lately, and how does it compare with its LinkedIn ads?"
+- "What has the press written about Allbirds in the last 30 days? Headlines, publishers and dates."
+- "Here are five creators' Linktree links. What do they promote, and which publish a contact email?"
 - "Build a weekly report on our three competitors' ads and tell me what changed since last week."
 - "What will a 100-ad check on all four ad libraries cost?"
 
@@ -28,18 +31,21 @@ Claude picks the right sources, estimates the cost, runs them, waits for the res
 | LinkedIn ads | LinkedIn Ads Library Scraper | up to 100 ads | advertiser, ad type, text, headline, image or video, paid-for-by |
 | Google ads on Search, YouTube, Shopping, Maps, Play and Display | Google Ads Transparency Scraper | up to 50,000 ads | advertiser and legal name, verification, format, first and last shown, preview, regions, times shown (EU), audience criteria on request |
 | YouTube search and channel stats | YouTube Video & Channel Scraper | up to 700 results per query | title, views, length, upload date, channel; for channels subscribers, total views, video count, join date, latest uploads |
-| What a video says | YouTube Transcript Extractor | any number of videos | full transcript text, language, manual or automatic captions, optional timestamps |
+| What a video says | YouTube Transcript Extractor | up to 500 videos | full transcript text, language, manual or automatic captions, optional timestamps |
 | What's trending on Instagram | Instagram Trending Reels Scraper | up to 100 Reels | caption, hashtags, creator, plays, likes, comments, engagement per hour |
 | Threads | Threads Posts, Profiles & Search Scraper | up to 500 rows | keyword search, an account's posts, profile stats, a post's replies, with likes, replies and reposts |
+| A company's own LinkedIn posts | LinkedIn Post Scraper (company pages) | up to 1,000 posts from up to 20 company pages | full post text, link, post ID and approximate publish date from the seven most recent feed pages; no likes or comments |
 | Reddit discussions | Reddit Buyer-Intent & Brand Monitor | up to 500 posts | title, text, subreddit, upvotes, comment count, brand mentions, buyer-intent signals |
-| Reddit comments | Reddit Comment Scraper | up to 5,000 comments | comment text, score, depth, date, link |
+| Reddit comments | Reddit Comment Scraper | up to 5,000 comments from up to 20 posts | comment text, score, depth, date, link |
+| Press coverage of a brand or topic | Google News Scraper | up to 5,000 articles | headline, publisher, article link, publish time and snippet by keyword, country edition, language and period; article text on request |
+| Link-in-bio pages (Linktree, Beacons, Komi, link.me, Bio Sites, Lnk.Bio, Taplink, Solo, Campsite, Milkshake, Pillar) | Linktree Scraper (link-in-bio pages) | up to 100 profiles | name, bio, every published link with its type, the creator's other social accounts, and the email or phone the page itself publishes |
 
-Not included: private accounts or groups, direct messages, follower lists, personal profiles of private individuals, or anything behind a login.
+Not included: private accounts or groups, direct messages, follower lists, personal profiles of private individuals, LinkedIn posts by people rather than company pages, contact details a page does not publish itself, or anything behind a login.
 
 ## How to set it up
 
 1. Install the plugin from the Claude directory (claude.ai > Customize > Plugins) or in Claude Code with `claude plugin install social-media-ad-research@imzlab-social-research` after adding the marketplace `afzalbuilds/social-media-ad-research`.
-2. Open the plugin's **Connectors** tab and connect the **social-research** server. It is Apify's official MCP server (`mcp.apify.com`) limited to the ten research Actors, so a browser window opens for you to sign in or create a free Apify account. Free accounts include monthly usage credit, so you can try it without adding a card. Claude may note that the server is not a separately registered directory connector; that is expected, because it is Apify's hosted server rather than one Imzlab runs.
+2. Open the plugin's **Connectors** tab and connect the **social-research** server. It is Apify's official MCP server (`mcp.apify.com`) limited to the thirteen research Actors, so a browser window opens for you to sign in or create a free Apify account. Free accounts include monthly usage credit, so you can try it without adding a card. Claude may note that the server is not a separately registered directory connector; that is expected, because it is Apify's hosted server rather than one Imzlab runs.
 3. Ask Claude.
 
 In Claude Code, `/mcp` shows the connection state, and `/social-media-ad-research:competitor-ads allbirds.com` runs a lookup directly.
@@ -61,7 +67,7 @@ The skills and the **social-research** server are the same in every app; only th
 | Antigravity, Kiro, Devin, Factory Droid, Augment, Junie, Mistral Vibe | [More agents](#more-agents) | skills and social-research server, plus commands and agent where the app supports them |
 | Any other agent with skills support | [More agents](#more-agents) | skills, plus the server URL added by hand |
 
-Checked on 2026-11-25: the package passes the plugin validators of Claude Code, Gemini CLI, Grok Build and Hermes Agent, and every Actor behind the social-research server was run live the same day. Install, Apify sign-in and a live request were not repeated inside each app; the formats are the ones the sibling Imzlab plugins were install-tested with on 2026-11-16 (Codex 0.167, Gemini CLI 0.68.0, GitHub Copilot CLI 1.0.112, OpenCode 1.18.27).
+Checked on 2026-11-25: the package passes the plugin validators of Claude Code, Gemini CLI, Grok Build and Hermes Agent, and each of the ten Actors then behind the social-research server was run live the same day. Install, Apify sign-in and a live request were not repeated inside each app; the formats are the ones the sibling Imzlab plugins were install-tested with on 2026-11-16 (Codex 0.167, Gemini CLI 0.68.0, GitHub Copilot CLI 1.0.112, OpenCode 1.18.27).
 
 ### OpenAI Codex
 
@@ -134,10 +140,10 @@ hermes plugins enable social-media-ad-research
 The package declares the social-research server, but Hermes signs in to a remote server only when your own configuration asks for it. Register the server under the same name with browser sign-in, so Hermes uses your Apify account for it. Run this in a terminal, not from a script, because Hermes starts the sign-in only when it can talk to you:
 
 ```bash
-hermes mcp add social-research --auth oauth --url "https://mcp.apify.com/?tools=muhammadafzal/facebook-ads-library-scraper,muhammadafzal/tiktok-ads-library-scraper,muhammadafzal/linkedin-ads-library-scraper,muhammadafzal/google-ads-library-scraper,muhammadafzal/youtube-video-channel-scraper,muhammadafzal/youtube-transcript-extractor,muhammadafzal/instagram-trending-reels-research-scraper,muhammadafzal/threads-posts-profiles-search-scraper,muhammadafzal/reddit-buyer-intent-brand-monitor,muhammadafzal/reddit-comment-scraper"
+hermes mcp add social-research --auth oauth --url "https://mcp.apify.com/?tools=muhammadafzal/facebook-ads-library-scraper,muhammadafzal/tiktok-ads-library-scraper,muhammadafzal/linkedin-ads-library-scraper,muhammadafzal/google-ads-library-scraper,muhammadafzal/youtube-video-channel-scraper,muhammadafzal/youtube-transcript-extractor,muhammadafzal/instagram-trending-reels-research-scraper,muhammadafzal/threads-posts-profiles-search-scraper,muhammadafzal/reddit-buyer-intent-brand-monitor,muhammadafzal/reddit-comment-scraper,muhammadafzal/linkedin-company-posts-scraper,muhammadafzal/bio-link-scraper,muhammadafzal/google-news-scraper"
 ```
 
-Hermes opens Apify's consent page in your browser. After you allow access it lists the server's tools (the ten Actors plus the run, dataset and record tools); press Enter to enable them all. `hermes mcp test social-research` confirms the connection, and `hermes mcp login social-research` signs in again later if the access is ever revoked.
+Hermes opens Apify's consent page in your browser. After you allow access it lists the server's tools (the thirteen Actors plus the run, dataset and record tools); press Enter to enable them all. `hermes mcp test social-research` confirms the connection, and `hermes mcp login social-research` signs in again later if the access is ever revoked.
 
 Every request is a paid Actor run on your Apify account, so the package marks the server `untrusted`: Hermes asks before each call and refuses them in unattended runs. Your own server entry replaces the package's entry, including that setting; add `trust: untrusted` under `mcp_servers.social-research` in `~/.hermes/config.yaml` to keep the prompts.
 
@@ -152,7 +158,7 @@ npx skills add afzalbuilds/social-media-ad-research -a opencode -g
 ```
 
 ```bash
-opencode mcp add social-research --url "https://mcp.apify.com/?tools=muhammadafzal/facebook-ads-library-scraper,muhammadafzal/tiktok-ads-library-scraper,muhammadafzal/linkedin-ads-library-scraper,muhammadafzal/google-ads-library-scraper,muhammadafzal/youtube-video-channel-scraper,muhammadafzal/youtube-transcript-extractor,muhammadafzal/instagram-trending-reels-research-scraper,muhammadafzal/threads-posts-profiles-search-scraper,muhammadafzal/reddit-buyer-intent-brand-monitor,muhammadafzal/reddit-comment-scraper"
+opencode mcp add social-research --url "https://mcp.apify.com/?tools=muhammadafzal/facebook-ads-library-scraper,muhammadafzal/tiktok-ads-library-scraper,muhammadafzal/linkedin-ads-library-scraper,muhammadafzal/google-ads-library-scraper,muhammadafzal/youtube-video-channel-scraper,muhammadafzal/youtube-transcript-extractor,muhammadafzal/instagram-trending-reels-research-scraper,muhammadafzal/threads-posts-profiles-search-scraper,muhammadafzal/reddit-buyer-intent-brand-monitor,muhammadafzal/reddit-comment-scraper,muhammadafzal/linkedin-company-posts-scraper,muhammadafzal/bio-link-scraper,muhammadafzal/google-news-scraper"
 ```
 
 ```bash
@@ -179,12 +185,12 @@ For the `/competitor-ads`, `/social-trends`, `/audience-insights` commands and t
 Any MCP client can use the Actors directly by adding this URL as a remote (streamable HTTP) server with OAuth:
 
 ```
-https://mcp.apify.com/?tools=muhammadafzal/facebook-ads-library-scraper,muhammadafzal/tiktok-ads-library-scraper,muhammadafzal/linkedin-ads-library-scraper,muhammadafzal/google-ads-library-scraper,muhammadafzal/youtube-video-channel-scraper,muhammadafzal/youtube-transcript-extractor,muhammadafzal/instagram-trending-reels-research-scraper,muhammadafzal/threads-posts-profiles-search-scraper,muhammadafzal/reddit-buyer-intent-brand-monitor,muhammadafzal/reddit-comment-scraper
+https://mcp.apify.com/?tools=muhammadafzal/facebook-ads-library-scraper,muhammadafzal/tiktok-ads-library-scraper,muhammadafzal/linkedin-ads-library-scraper,muhammadafzal/google-ads-library-scraper,muhammadafzal/youtube-video-channel-scraper,muhammadafzal/youtube-transcript-extractor,muhammadafzal/instagram-trending-reels-research-scraper,muhammadafzal/threads-posts-profiles-search-scraper,muhammadafzal/reddit-buyer-intent-brand-monitor,muhammadafzal/reddit-comment-scraper,muhammadafzal/linkedin-company-posts-scraper,muhammadafzal/bio-link-scraper,muhammadafzal/google-news-scraper
 ```
 
 ## Pricing
 
-The plugin itself is free. Each result is billed by Apify on your account at the Actor's pay-per-event price. Prices below are the Apify Store prices on the FREE tier as of 2026-11-25. Paid Apify plans get a discount, and searches that find nothing charge no results.
+The plugin itself is free. Each result is billed by Apify on your account at the Actor's pay-per-event price. Prices below are the Apify Store prices on the FREE tier as of 2026-12-11. Paid Apify plans get a discount, and searches that find nothing charge no results.
 
 | Source | Per result | Per run start | Example |
 |---|---|---|---|
@@ -196,17 +202,20 @@ The plugin itself is free. Each result is billed by Apify on your account at the
 | YouTube transcripts | USD 0.003 | USD 0.005 | 10 transcripts: about USD 0.035 |
 | Instagram trending Reels | USD 0.005 | USD 0.016 | 20 Reels: about USD 0.12 |
 | Threads | USD 0.01 | USD 0.02 | 20 posts: about USD 0.22 |
+| LinkedIn company posts | USD 0.01 per post | USD 0.02 | 10 posts: about USD 0.12 |
 | Reddit search | USD 0.005 per post | USD 0.006 | 25 posts: about USD 0.13 |
 | Reddit comments | USD 0.002 per comment | USD 0.006 | 200 comments: about USD 0.41 |
+| Google News | USD 0.01 per article (USD 0.03 with full text) | USD 0.005 | 20 headlines: about USD 0.21 |
+| Link-in-bio pages | USD 0.02 per profile | USD 0.01 | 5 profiles: about USD 0.11 |
 
 One brand on all four ad libraries at 20 ads each costs about USD 0.33. Before anything estimated above USD 0.50, Claude tells you the estimate and asks before running. Ask "what will this cost" to get an estimate without running anything.
 
 ## Data and privacy
 
-- Your request (brand, website, keyword, links) is sent to Apify's hosted MCP server (`mcp.apify.com`), which runs the Actor on your Apify account. The Actors read public ad libraries and public posts, videos, transcripts and comments.
+- Your request (brand, website, keyword, links) is sent to Apify's hosted MCP server (`mcp.apify.com`), which runs the Actor on your Apify account. The Actors read public ad libraries and public posts, videos, transcripts, comments, news headlines and link-in-bio pages.
 - Results are stored in your Apify account's datasets for your plan's retention period, where you can download them as CSV, Excel or JSON. The plugin stores nothing itself and sends nothing to any other service.
-- The skills quote content rather than people: Reddit and Threads usernames are shown only when you ask who said something, and requests to track a private person are declined.
-- Ad creatives, videos and posts belong to their owners. Use them for research and inspiration, not to copy.
+- The skills quote content rather than people: Reddit and Threads usernames are shown only when you ask who said something, and requests to track a private person are declined. The link-in-bio source returns an email or phone number only when the page itself publishes one; it never guesses or looks one up.
+- Ad creatives, videos, posts and news articles belong to their owners. Use them for research and inspiration, not to copy.
 - You authorize Apify through OAuth in the plugin's Connectors tab. The plugin itself holds no Apify account details.
 - Full policy: https://imzlab.com/privacy#social-research. Terms: https://imzlab.com/terms#social-research. Support: https://imzlab.com/support#social-research
 
@@ -218,23 +227,29 @@ One brand on all four ad libraries at 20 ads each costs about USD 0.33. Before a
 
 **Can it search Instagram for a hashtag or account?** No. The Instagram source samples the current trending Reels feed and can filter it by caption words. For a brand's Instagram ads, use the Meta ad library, which covers Instagram placements.
 
+**Does the LinkedIn posts source show likes and comments?** No. It returns the text, link and approximate date of a company page's public posts, from the seven most recent feed pages. It takes company page links, not names or personal profiles. For a company's paid posts, use the LinkedIn ad library.
+
+**Can it find a creator's email?** Only the one a creator publishes on their own link-in-bio page (an email button or link on Linktree, Beacons and similar sites). Many pages publish none. It does not search for profiles either: you give it the links.
+
+**How far back does the news search go?** As far as you ask: the last hour, day, 7 days, 30 days, year or all time, by country edition and language. Google News limits each search to its own recent results, so narrow searches work better than one broad one. Article text is optional and costs USD 0.02 more per article.
+
 **How does it find "winning" ads?** It sorts by how long an ad has been running and whether it is still active, the most reliable public signal that an ad pays for itself. The Meta source also gives its own 0 to 100 score; the plugin labels it as a heuristic.
 
-**Is this an official Meta, TikTok, LinkedIn, Google, YouTube or Reddit tool?** No. This plugin and the Actors are independent and not affiliated with Meta, TikTok, LinkedIn, Google, YouTube, Instagram, Threads, Reddit or Apify.
+**Is this an official Meta, TikTok, LinkedIn, Google, YouTube or Reddit tool?** No. This plugin and the Actors are independent and not affiliated with Meta, TikTok, LinkedIn, Google, YouTube, Instagram, Threads, Reddit, Linktree or any other link-in-bio site, or Apify.
 
 ## Skills and commands in this plugin
 
-- **competitor-ad-research**: a brand's or niche's ads in the Meta, TikTok, LinkedIn and Google ad libraries, sorted by days running, with patterns and CSV export.
-- **social-content-research**: top YouTube videos and channels, trending Reels, Threads posts and Reddit threads, with benchmarks and content ideas.
+- **competitor-ad-research**: a brand's or niche's ads in the Meta, TikTok, LinkedIn and Google ad libraries, sorted by days running, with patterns and CSV export; on request, the brand's LinkedIn company posts and press coverage next to its ads.
+- **social-content-research**: top YouTube videos and channels, trending Reels, Threads posts, LinkedIn company posts, Reddit threads, Google News headlines and link-in-bio pages, with benchmarks and content ideas.
 - **audience-insights**: pain points, objections, desired outcomes and customer language from Reddit comments, YouTube transcripts and Threads replies, with quotes and links.
 - **social-research-cost-estimate**: estimate the Apify cost before running.
 - **/social-media-ad-research:competitor-ads**, **/social-media-ad-research:social-trends** and **/social-media-ad-research:audience-insights** commands (Claude Code, Cowork, Gemini CLI, Copilot, Grok Build, OpenCode).
-- **competitor-intel-reporter** agent (Claude Code, Cowork, Gemini CLI, Copilot, Grok Build, OpenCode): unattended report on several competitors with a spending cap, a CSV of every ad and a Markdown report on disk, including what changed since the last report.
+- **competitor-intel-reporter** agent (Claude Code, Cowork, Gemini CLI, Copilot, Grok Build, OpenCode): unattended report on several competitors with a spending cap, a CSV of every ad and a Markdown report on disk with each competitor's ads, YouTube channel, LinkedIn company posts and press headlines, including what changed since the last report.
 
 Codex and Hermes Agent load the skills and the social-research server only; there, ask in plain words. In Codex the skills can also be called by name, for example `$competitor-ad-research`.
 
 ## Source and support
 
-Source: https://github.com/afzalbuilds/social-media-ad-research. Issues and feature requests: https://github.com/afzalbuilds/social-media-ad-research/issues. The Actors are published on Apify Store by Imzlab Technologies under the `muhammadafzal` account.
+Source: https://github.com/afzalbuilds/social-media-ad-research. Changes in each version: [CHANGELOG.md](CHANGELOG.md). Issues and feature requests: https://github.com/afzalbuilds/social-media-ad-research/issues. The Actors are published on Apify Store by Imzlab Technologies under the `muhammadafzal` account.
 
-Last verified: 2026-11-25. All ten Actors were run live with small inputs on that date; the output fields in the skills' reference files come from those runs.
+Last verified: 2026-12-11, when the prices, limits and input fields of all thirteen Actors were re-read from their live Apify listings. The ten original Actors were run live with small inputs on 2026-11-25 and their output fields in the skills' reference files come from those runs; the fields of the three sources added since (LinkedIn company posts, Google News, link-in-bio pages) come from those Actors' published schemas.
